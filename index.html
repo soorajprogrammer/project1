@@ -8,34 +8,31 @@
   <style>
     :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     * { box-sizing: border-box; }
-    body {
-      min-height: 100vh; margin: 0; display: grid; place-items: center; overflow: hidden;
-      color: #f5f6ff; background: #101322;
-      background-image: radial-gradient(ellipse at 18% 20%, #45318b66, transparent 38%), radial-gradient(ellipse at 84% 78%, #087e8b55, transparent 36%);
-    }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; overflow-x: hidden; color: #f5f6ff; background: #101322; background-image: radial-gradient(ellipse at 18% 20%, #45318b66, transparent 38%), radial-gradient(ellipse at 84% 78%, #087e8b55, transparent 36%); }
     .glow { position: fixed; width: 24rem; aspect-ratio: 1; border-radius: 50%; filter: blur(90px); opacity: .22; pointer-events: none; }
     .glow.one { background: #a855f7; top: -12rem; right: -8rem; }
     .glow.two { background: #22d3ee; bottom: -15rem; left: -10rem; }
-    main {
-      position: relative; width: min(680px, calc(100% - 2rem)); padding: clamp(2rem, 7vw, 4.5rem);
-      text-align: center; border: 1px solid #ffffff20; border-radius: 28px;
-      background: linear-gradient(145deg, #ffffff12, #ffffff05); box-shadow: 0 32px 100px #0007;
-      backdrop-filter: blur(18px); animation: rise .8s cubic-bezier(.2,.8,.2,1) both;
-    }
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem clamp(1.25rem, 6vw, 5rem); border-bottom: 1px solid #ffffff12; background: #10132288; backdrop-filter: blur(16px); }
+    .brand { color: #f5f6ff; text-decoration: none; font-weight: 750; letter-spacing: -.04em; }
+    nav { display: flex; gap: clamp(.8rem, 3vw, 2rem); }
+    nav a { color: #b9bbcf; text-decoration: none; font-size: .92rem; transition: color .2s; }
+    nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { color: #8be9f5; }
+    main { position: relative; width: min(680px, calc(100% - 2rem)); margin: 6.5rem 0 5rem; padding: clamp(2rem, 7vw, 4.5rem); text-align: center; border: 1px solid #ffffff20; border-radius: 28px; background: linear-gradient(145deg, #ffffff12, #ffffff05); box-shadow: 0 32px 100px #0007; backdrop-filter: blur(18px); animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
     .badge { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem .85rem; border: 1px solid #ffffff20; border-radius: 999px; color: #c8c9df; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
     .spark { width: 7px; height: 7px; border-radius: 50%; background: #6ee7b7; box-shadow: 0 0 12px #6ee7b7; }
     h1 { margin: 1.5rem 0 1rem; font-size: clamp(3rem, 10vw, 5.7rem); line-height: .98; letter-spacing: -.075em; }
     h1 span { color: transparent; background: linear-gradient(100deg, #c4b5fd 8%, #67e8f9 92%); background-clip: text; -webkit-background-clip: text; }
-    p { max-width: 35ch; margin: 0 auto; color: #b9bbcf; font-size: clamp(1rem, 2.5vw, 1.15rem); line-height: 1.7; }
+    p { max-width: 42ch; margin: 0 auto; color: #b9bbcf; font-size: clamp(1rem, 2.5vw, 1.15rem); line-height: 1.7; }
     .rule { width: 54px; height: 3px; margin: 2rem auto 0; border-radius: 4px; background: linear-gradient(90deg, #a78bfa, #67e8f9); }
-    footer { position: fixed; bottom: 1.4rem; color: #898ba3; font-size: .78rem; letter-spacing: .04em; }
+    footer { position: fixed; bottom: 1.2rem; color: #898ba3; font-size: .78rem; letter-spacing: .04em; }
     @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; } }
+    @media (max-width: 480px) { .site-header { padding-inline: 1rem; } nav { gap: .75rem; } nav a { font-size: .82rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
-  <div class="glow one" aria-hidden="true"></div>
-  <div class="glow two" aria-hidden="true"></div>
+  <div class="glow one" aria-hidden="true"></div><div class="glow two" aria-hidden="true"></div>
+  <header class="site-header"><a class="brand" href="index.html">✦ Hello World</a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
   <main>
     <div class="badge"><span class="spark" aria-hidden="true"></span> A little something to get started</div>
     <h1>Hello,<br><span>world!</span></h1>
